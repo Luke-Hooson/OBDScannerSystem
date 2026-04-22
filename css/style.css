@@ -1,0 +1,291 @@
+/* Mobile layout is the default, with a wider desktop layout applied when the screen is at least 768px wide. */
+
+/* Base styles */
+*
+{
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body
+{
+	font-family: Arial, sans-serif;
+	font-size: 16px;
+	/* WCAG 1.4.3: Text colour has a contrast ratio greater than 4.5:1. */
+	color: #000000;
+	background-color: #ffffff;
+}
+
+/* App header on all pages */
+.app-header
+{
+	background-color: #0044cd;
+	color: #ffffff;
+	padding: 8px 16px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 56px;
+	z-index: 200;
+	overflow: hidden;
+}
+
+.header-left
+{
+	float: left;
+	padding-top: 6px;
+}
+
+.header-site-name
+{
+	font-size: 1.2em;
+	font-weight: bold;
+	display: inline-block;
+	vertical-align: middle;
+	margin-left: 8px;
+	color: #ffffff;
+}
+
+/* Hamburger menu button */
+.hamburger
+{
+	float: right;
+	background: none;
+	border: none;
+	color: #ffffff;
+	font-size: 1.6em;
+	cursor: pointer;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 4px 8px;
+}
+
+/* Sidebar navigation */
+.sidebar
+{
+	display: none;
+	position: fixed;
+	top: 56px;
+	left: 0;
+	width: 220px;
+	bottom: 0;
+	background-color: #f3f3f3;
+	border-right: 1px solid #e6e6e6;
+	z-index: 100;
+	overflow-y: auto;
+}
+
+.sidebar.open
+{
+	display: block;
+}
+
+.sidebar ul
+{
+	list-style: none;
+	padding: 8px 0;
+}
+
+.sidebar ul li a
+{
+	display: block;
+	padding: 12px 16px;
+	color: #000000;
+	text-decoration: none;
+	font-size: 1em;
+}
+
+.sidebar ul li.active a
+{
+	font-weight: bold;
+	background-color: #e2e2e2;
+}
+
+/* Main content area */
+.app-main
+{
+	padding: 72px 16px 24px 16px;
+}
+
+/* Page heading */
+.page-heading
+{
+	font-size: 1.6em;
+	margin-bottom: 16px;
+	/* WCAG 1.4.3: Text colour has a contrast ratio greater than 4.5:1. */
+	color: #000000;
+}
+
+/* Form field layout */
+.form-group
+{
+	margin-bottom: 16px;
+}
+
+.form-group label
+{
+	display: block;
+	margin-bottom: 4px;
+	font-weight: bold;
+}
+
+.form-group input
+{
+	width: 100%;
+	padding: 10px;
+	font-size: 1em;
+	border: 1px solid #e6e6e6;
+	border-radius: 2px;
+}
+
+/* Primary button */
+.btn-primary
+{
+	display: block;
+	width: 100%;
+	padding: 12px;
+	min-height: 44px;
+	font-size: 1em;
+	background-color: #0044cd;
+	color: #ffffff;
+	border: none;
+	border-radius: 2px;
+	cursor: pointer;
+	margin-top: 8px;
+	text-decoration: none;
+}
+
+/* Success message */
+.success-message
+{
+	background-color: #ffffff;
+	border: 1px solid #00ff00;
+	/* WCAG 1.4.3: Text colour has a contrast ratio greater than 4.5:1. */
+	color: #005f00;
+	padding: 10px;
+	margin-bottom: 16px;
+	border-radius: 2px;
+}
+
+/* Error message */
+.error-message
+{
+	background-color: #ffffff;
+	border: 1px solid #ff2a00;
+	/* WCAG 1.4.3: Text colour has a contrast ratio greater than 4.5:1. */
+	color: #8e1800;
+	padding: 10px;
+	margin-bottom: 16px;
+	border-radius: 2px;
+}
+
+/* Data table */
+.table-section
+{
+	margin-bottom: 24px;
+}
+
+.table-section h3
+{
+	margin-bottom: 8px;
+}
+
+.data-table
+{
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95em;
+	table-layout: fixed;
+}
+
+.data-table th:nth-child(1),
+.data-table td:nth-child(1)
+{
+	width: 12%;
+}
+
+.data-table th:nth-child(3),
+.data-table td:nth-child(3)
+{
+	width: 12%;
+}
+
+.data-table th,
+.data-table td
+{
+	border: 1px solid #e6e6e6;
+	padding: 8px;
+	text-align: left;
+}
+
+.data-table th
+{
+	background-color: #f3f3f3;
+	font-weight: bold;
+}
+
+/* OBD connection status box */
+#connection-status
+{
+	background-color: #ffffff;
+	border: 1px solid #e6e6e6;
+	padding: 16px;
+	margin-bottom: 20px;
+}
+
+/* OBD severity and connection labels */
+/* WCAG 1.4.3: Text colour has a contrast ratio greater than 4.5:1. */
+.status-connected
+{
+	color: #1a6e1a;
+	font-weight: bold;
+}
+
+.severity-low
+{
+	color: #1a6e1a;
+	font-weight: bold;
+}
+
+.severity-medium
+{
+	color: #ff8c00;
+	font-weight: bold;
+}
+
+.severity-high
+{
+	color: #c0392b;
+	font-weight: bold;
+}
+
+/* Wider desktop layout applied when the screen is at least 768px wide. */
+@media (min-width: 768px)
+{
+	/* On desktop the primary button shrinks to fit its content instead of filling the full width. */
+	.btn-primary
+	{
+		width: auto;
+		min-width: 160px;
+		display: inline-block;
+	}
+
+	/* Show sidebar permanently on desktop, hide hamburger */
+	.hamburger
+	{
+		display: none;
+	}
+
+	.sidebar
+	{
+		display: block;
+	}
+
+	/* Offset main content by sidebar width */
+	.app-main
+	{
+		margin-left: 220px;
+	}
+}

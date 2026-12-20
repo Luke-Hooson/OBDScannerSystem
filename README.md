@@ -41,7 +41,7 @@ js/     jQuery for the navigation menu
 data/   dtc_codes.json (fault-code dataset), history.json (saved scans)
 Team
 
-Built by a team of [NUMBER] students. My contributions: [e.g. the scan and save-to-history flow, the accessibility work].
+Built by a team of 4 students
 
 Possible improvements
 Connect a real OBD-II Bluetooth adapter instead of simulated scans
